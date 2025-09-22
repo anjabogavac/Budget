@@ -29,4 +29,9 @@ export class FirebaseService {
   deleteTransaction(userId: string, transactionId: string): Observable<any> {
     return this.http.delete(`${this.baseUrl}transactions/${userId}/${transactionId}.json`);
   }
+  updateTransaction(userId: string, transactionId: string, newAmount: number): Observable<any> {
+  const url = `${this.baseUrl}transactions/${userId}/${transactionId}.json`;
+  return this.http.patch(url, { amount: newAmount });
+}
+
 }

@@ -72,4 +72,16 @@ export class HomeComponent implements OnInit {
     .filter((t: Transaction) => t.category === category)
     .reduce((sum: number, t: Transaction) => sum + t.amount, 0);
 }
+updateTransaction(transaction: Transaction) {
+  if (transaction.amount <= 0) {
+    alert('Iznos mora biti veći od 0');
+    return;
+  }
+
+  this.firebaseService.updateTransaction(this.userId, transaction.id, transaction.amount)
+    .subscribe(() => {
+      alert('Transakcija je ažurirana!');
+      this.loadTransactions();
+    });
+}
 }

@@ -1,4 +1,3 @@
-<!--Ivana-->
 <h1>💰 Budžet App</h1>
 
 <div class="input-section">
@@ -7,19 +6,22 @@
   <select [(ngModel)]="category">
     <option *ngFor="let c of categories" [value]="c">{{c}}</option>
   </select>
-  <button (click)="addTransaction()">Dodaj</button>
+  <button class="add-btn" (click)="addTransaction()">Dodaj</button>
 </div>
 
-<h2>📜 Transakcije </h2>
+<h2>📜 Transakcije</h2>
 <div class="transactions">
   <div *ngFor="let t of transactions" class="transaction-card" [ngClass]="t.category.toLowerCase()">
-    <div>
+    <div class="desc">
       <strong>{{ t.description }}</strong> <br>
       <small>{{ t.date | date:'short' }}</small>
     </div>
+
     <div class="amount">
-      {{ t.amount }} RSD
+      <input type="number" [(ngModel)]="t.amount">
+      <button (click)="updateTransaction(t)">Update</button>
     </div>
+
     <div class="category">{{ t.category }}</div>
     <button class="delete-btn" (click)="deleteTransaction(t.id)">❌</button>
   </div>
@@ -31,5 +33,3 @@
     {{ c }}: <strong>{{ getTotal(c) }}</strong> RSD
   </div>
 </div>
-
-
